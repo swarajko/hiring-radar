@@ -5,11 +5,19 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+import os
 
 import httpx2
 
 API = "https://hn.algolia.com/api/v1"
 CACHE_DIR = Path(__file__).parent.parent / ".cache"
+SNAPSHOT_ENV = "HIRING_RADAR_DATA_DIR"
+
+
+def _snapshot_dir() -> Path | None:
+    """If set, read frozen data from this folder instead of calling the network."""
+    value = os.environ.get(SNAPSHOT_ENV)
+    return Path(value) if value else None
 TITLE_RE = re.compile(r"Who is hiring\?\s*\((\w+)\s+(\d{4})\)", re.IGNORECASE)
 MONTHS = {name: i for i, name in enumerate(calendar.month_name) if name}
 
@@ -50,6 +58,15 @@ async def _get_json(url: str) -> dict:
 
 async def list_threads(limit: int = 12) -> list[Thread]:
     """Return the newest 'Who is hiring?' threads, newest first."""
+    snapshot = _snapshot_dir()
+    if snapshot is not None:
+        raw = json.loads((snapshot / "threads.json").read_text(encoding="utf-8"))
+        frozen = sorted(
+            (Thread(**item) for item in raw),
+            key=lambda t: (t.year, t.month),
+            reverse=True,
+        )
+        return frozen[:limit]
     data = await _get_json(
         f"{API}/search_by_date?tags=story,author_whoishiring&hitsPerPage=100"
     )
@@ -82,16 +99,7 @@ def _cache_is_fresh(path: Path, thread: Thread) -> bool:
     return thread_is_old or age_hours < 6
 
 
-async def fetch_posts(thread: Thread) -> list[Post]:
-    """Return the top-level comments (the job posts) of one thread."""
-    CACHE_DIR.mkdir(exist_ok=True)
-    path = CACHE_DIR / f"thread_{thread.id}.json"
-    if _cache_is_fresh(path, thread):
-        tree = json.loads(path.read_text(encoding="utf-8"))
-    else:
-        tree = await _get_json(f"{API}/items/{thread.id}")
-        path.write_text(json.dumps(tree), encoding="utf-8")
-
+def _posts_from_tree(tree: dict, thread: Thread) -> list[Post]:
     posts = []
     for child in tree.get("children", []):
         text = child.get("text")
@@ -107,3 +115,20 @@ async def fetch_posts(thread: Thread) -> list[Post]:
             )
         )
     return posts
+
+
+async def fetch_posts(thread: Thread) -> list[Post]:
+    """Return the top-level comments (the job posts) of one thread."""
+    snapshot = _snapshot_dir()
+    if snapshot is not None:
+        path = snapshot / f"thread_{thread.id}.json"
+        return _posts_from_tree(json.loads(path.read_text(encoding="utf-8")), thread)
+
+    CACHE_DIR.mkdir(exist_ok=True)
+    path = CACHE_DIR / f"thread_{thread.id}.json"
+    if _cache_is_fresh(path, thread):
+        tree = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        tree = await _get_json(f"{API}/items/{thread.id}")
+        path.write_text(json.dumps(tree), encoding="utf-8")
+    return _posts_from_tree(tree, thread)

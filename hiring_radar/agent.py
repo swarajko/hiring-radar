@@ -55,6 +55,7 @@ class AgentResult:
     evidence_ids: set[str] = field(default_factory=set)  # post IDs the tools returned
     cited_ids: set[str] = field(default_factory=set)  # post IDs the answer links to
     hit_limit: bool = False  # True if the turn budget ran out
+    tool_outputs: list[str] = field(default_factory=list)  # raw text of every tool result
 
     @property
     def unverified_ids(self) -> set[str]:
@@ -117,13 +118,24 @@ async def _complete(llm: AsyncOpenAI, **kwargs):
     return await llm.chat.completions.create(**kwargs)
 
 
-async def run_agent(question: str) -> AgentResult:
+async def run_agent(question: str, data_dir: Path | None = None) -> AgentResult:
     if not API_KEY:
         raise SystemExit("Set GEMINI_API_KEY (or LLM_API_KEY) in your .env file.")
 
     llm = AsyncOpenAI(api_key=API_KEY, base_url=BASE_URL)
+    server_env = None
+    if data_dir is not None:
+        # Least privilege: the server process gets no API keys or tokens.
+        server_env = {
+            k: v
+            for k, v in os.environ.items()
+            if not any(s in k.upper() for s in ("KEY", "TOKEN", "SECRET"))
+        }
+        server_env["HIRING_RADAR_DATA_DIR"] = str(data_dir)
     params = StdioServerParameters(
-        command=sys.executable, args=["-m", "hiring_radar.server"]
+        command=sys.executable,
+        args=["-m", "hiring_radar.server"],
+        env=server_env,
     )
     extra = {"reasoning_effort": REASONING_EFFORT} if REASONING_EFFORT else {}
     result = AgentResult()
@@ -164,6 +176,7 @@ async def run_agent(question: str) -> AgentResult:
                     text = result_text(await client.call_tool(name, args))
                 except Exception as exc:  # bad JSON or a tool failure: let the model adapt
                     text = f"Error: the call failed ({exc}). Check the arguments and try again."
+                result.tool_outputs.append(text)
                 result.evidence_ids.update(ITEM_ID.findall(text))
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": text})
         else:

@@ -10,3 +10,5 @@ wheels/
 .venv
 .env
 .cache/
+evals/data/
+evals/results/
