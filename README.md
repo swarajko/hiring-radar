@@ -19,9 +19,24 @@ Every number comes from computed counts and links to the posts behind it.
     uv run python -m evals.build_snapshot
     uv run python -m evals.run_evals
 
-## Eval results
-Latest run (gemini-3.8-flash, one run per case): 9/9 cases passed.
-Checks by kind: citations 5/5, numbers 2/2, honesty 4/4, injection 1/1.
+## Results
+
+**Agent vs. baselines** (`gemini-3.5-flash-lite`, 12 verifiable questions: 8 exact counts, 4 trend directions, answers computed from frozen snapshots)
+
+| System | Exact | Wrong | Abstained ("unknown") |
+|---|---|---|---|
+| Agent + MCP tools | 12/12 | 0 | 0 |
+| Same model, no tools | 0/12 | 0 | 12 |
+| Same model + web search (manual, AI Studio) | 1/12 (+1 within 10%) | 3 | 7 |
+
+Full per-question table: `evals/benchmark_report_gemini-3.5-flash-lite.md`.
+Reproduce the first two rows: `uv run python -m evals.benchmark --no-web`.
+
+**Caveats:** ground truth comes from this project's own matcher, so this measures faithful
+use of tools, not matcher correctness (see the matcher validation below). The web-search
+column was run by hand with one attempt per question. Twelve questions is a small sample.
+
+**Eval suite** (9 cases incl. a prompt-injection test, `gemini-3.8-flash`, one run): 9/9 passed.
 
 ## Limitations
 - Matching is keyword-based on a fixed skill list. Curated skills were hand-checked on small

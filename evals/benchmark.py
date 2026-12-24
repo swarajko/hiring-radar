@@ -204,6 +204,7 @@ async def main() -> None:
     parser.add_argument("--prepare-web", action="store_true", help="write the manual-baseline files and exit")
     parser.add_argument("--repeat", type=int, default=1, help="runs per question for automated systems")
     parser.add_argument("--no-web", action="store_true", help="leave the manual web-search column out")
+    parser.add_argument("--resume", help="earlier results JSON: keep finished answers, re-run only crashed ones")
     args = parser.parse_args()
 
     if not (DATA / "threads.json").exists():
@@ -219,6 +220,20 @@ async def main() -> None:
 
     llm = AsyncOpenAI(api_key=API_KEY, base_url=BASE_URL)
     extra = {"reasoning_effort": REASONING_EFFORT} if REASONING_EFFORT else {}
+    previous: dict[tuple[str, str], dict] = {}
+    if args.resume:
+        if args.repeat != 1:
+            raise SystemExit("--resume works with --repeat 1 only.")
+        saved = json.loads(Path(args.resume).read_text(encoding="utf-8"))
+        if saved.get("model") != MODEL:
+            raise SystemExit(
+                f"Saved results used {saved.get('model')} but LLM_MODEL is {MODEL}. Use the same model."
+            )
+        for name in (AGENT, PLAIN):
+            for row in saved["systems"].get(name, []):
+                crashed = row["outcome"] == "unparsed" and not row["answer"]
+                if not crashed:
+                    previous[(name, row["id"])] = row
 
     async def ask_agent(q: Question) -> str:
         return (await run_agent(q.text, data_dir=DATA)).answer
@@ -234,6 +249,11 @@ async def main() -> None:
         line = [f"{q.id} {q.kind:<9} truth={q.truth!s:<5}"]
         for _ in range(args.repeat):
             for name, ask in ((AGENT, ask_agent), (PLAIN, ask_plain)):
+                kept = previous.get((name, q.id))
+                if kept is not None:
+                    systems[name].append(kept)
+                    line.append(f"{name.split()[0]}={kept['outcome']}(kept)")
+                    continue
                 try:
                     answer = await ask(q)
                 except Exception as exc:  # a crash counts as a failed answer
@@ -244,7 +264,7 @@ async def main() -> None:
                     {"id": q.id, "kind": q.kind, "truth": q.truth, "outcome": outcome, "answer": answer}
                 )
                 line.append(f"{name.split()[0]}={outcome}")
-                await asyncio.sleep(2)  # stay under free-tier rate limits
+                await asyncio.sleep(8)  # stay under free-tier rate limits
         print("  ".join(line))
 
     if not args.no_web:

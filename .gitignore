@@ -12,3 +12,7 @@ wheels/
 .cache/
 evals/data/
 evals/results/
+
+evals/web_answers/answers_helium.txt
+evals/PARTIAL_helium_run.md
+evals/matcher_labels.json
