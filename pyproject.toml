@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "mcp[cli]>=2.3.0",
+    "openai>=3.74.1",
     "python-dotenv>=1.2.4",
 ]
 

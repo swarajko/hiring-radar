@@ -4,10 +4,10 @@ import re
 
 from mcp.server import MCPServer
 
-from .analysis import count_skills
+from .analysis import count_skills, count_term
 from .clean import clean_text
 from .hn import Post, Thread, fetch_posts, list_threads
-from .skills import SKILLS
+from .skills import SKILLS, term_pattern
 
 logger = logging.getLogger(__name__)
 mcp = MCPServer("hiring-radar")
@@ -110,30 +110,32 @@ async def search_posts(query: str, month: str | None = None, limit: int = 5) -> 
 
 @mcp.tool()
 async def skill_trend(skills: list[str], months: int = 6) -> str:
-    """Count how many job posts mention each skill, month by month.
+    """Count how many job posts mention each skill or keyword, month by month.
 
     Every number comes with example post links so it can be verified. A post
     counts once per skill however often it repeats the word. Percentages are
-    the share of that month's posts. The skill list is fixed (for example
-    Python, Rust, Go, React, AWS, LLM); an unknown name returns the full list.
+    the share of that month's posts. Skills from the curated list (for example
+    Python, Rust, Go, React, AWS, LLM) use hand-checked matching rules. Any
+    other word (for example 'COBOL') is counted as a plain whole-word,
+    case-insensitive keyword and labeled as such; very short or ambiguous
+    words may over-count.
 
     Args:
-        skills: One to 5 skill names, e.g. ['Rust', 'Go']
+        skills: One to 5 skill names or keywords, e.g. ['Rust', 'COBOL']
         months: How many recent months to cover, from 1 to 12. Defaults to 6.
     """
     if not skills or len(skills) > 5:
         return "Give between 1 and 5 skills, e.g. ['Rust', 'Go']."
 
-    resolved, unknown = [], []
+    items: list[tuple[str, bool]] = []  # (name, is_curated)
     for raw in skills:
-        name = SKILL_LOOKUP.get(raw.strip().lower())
-        if name:
-            resolved.append(name)
-        else:
-            unknown.append(raw)
-    if unknown:
-        return f"Unknown skill(s): {', '.join(unknown)}. Supported skills: {', '.join(SKILLS)}."
-    resolved = list(dict.fromkeys(resolved))  # drop duplicates, keep order
+        term = raw.strip()
+        if not 2 <= len(term) <= 40:
+            return f"Invalid keyword '{raw}'. Use 2 to 40 characters."
+        curated = SKILL_LOOKUP.get(term.lower())
+        item = (curated, True) if curated else (term, False)
+        if item not in items:
+            items.append(item)
     months = max(1, min(months, MAX_MONTHS))
 
     try:
@@ -146,16 +148,24 @@ async def skill_trend(skills: list[str], months: int = 6) -> str:
         return NO_HN
 
     rows = list(zip(threads, post_lists))[::-1]  # oldest first reads as a trend
-    hits = {t.label: count_skills(posts) for t, posts in rows}
+    patterns = {name: term_pattern(name) for name, curated in items if not curated}
+    ids_by_month: dict[str, dict[str, list[int]]] = {}
+    for thread, posts in rows:
+        curated_hits = count_skills(posts)
+        ids_by_month[thread.label] = {
+            name: curated_hits.get(name, []) if curated else count_term(posts, patterns[name])
+            for name, curated in items
+        }
     totals = {t.label: len(posts) for t, posts in rows}
     first, last = rows[0][0].label, rows[-1][0].label
 
     lines = [f"Posts mentioning each skill, by month ({first} to {last}):"]
-    for skill in resolved:
-        lines.append(f"\n{skill}")
+    for name, curated in items:
+        kind = "" if curated else " (custom keyword: plain whole-word match, not hand-checked)"
+        lines.append(f"\n{name}{kind}")
         shares = []
         for thread, _ in rows:
-            ids = hits[thread.label].get(skill, [])
+            ids = ids_by_month[thread.label][name]
             total = totals[thread.label]
             share = 100 * len(ids) / (total or 1)
             shares.append(share)
@@ -167,7 +177,7 @@ async def skill_trend(skills: list[str], months: int = 6) -> str:
             lines.append(
                 f"  Change {first} to {last}: {shares[-1] - shares[0]:+.1f} percentage points"
             )
-    lines.append("\nCounts come from keyword matching on a fixed skill list; small differences are noise.")
+    lines.append("\nCounts come from keyword matching; small differences are noise.")
     return "\n".join(lines)
 
 

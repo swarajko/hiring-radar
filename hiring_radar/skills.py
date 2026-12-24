@@ -67,3 +67,7 @@ PATTERNS: dict[str, re.Pattern[str]] = {
 def find_skills(text: str) -> set[str]:
     """Return the skills mentioned in text. Each skill appears at most once."""
     return {name for name, pattern in PATTERNS.items() if pattern.search(text)}
+
+def term_pattern(term: str) -> re.Pattern[str]:
+    """Whole-word, case-insensitive pattern for a keyword outside the curated list."""
+    return _compile([term.strip()], case_sensitive=False)
