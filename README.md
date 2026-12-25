@@ -1,4 +1,5 @@
 # Hiring Radar
+![tests](https://github.com/swarajko/hiring-radar/actions/workflows/tests.yml/badge.svg)
 
 An evidence-first MCP server and agent for Hacker News "Who is hiring?" threads.
 Every number comes from computed counts and links to the posts behind it.
