@@ -1,0 +1,521 @@
+{
+ "populations": {
+  "Go": {
+   "match": 50,
+   "miss": 250
+  },
+  "Rust": {
+   "match": 52,
+   "miss": 52
+  },
+  "Swift": {
+   "match": 14,
+   "miss": 0
+  },
+  "Ruby": {
+   "match": 15,
+   "miss": 0
+  },
+  "Java": {
+   "match": 27,
+   "miss": 20
+  },
+  "RAG": {
+   "match": 18,
+   "miss": 67
+  },
+  "MCP": {
+   "match": 33,
+   "miss": 1
+  },
+  "Rails": {
+   "match": 16,
+   "miss": 6
+  }
+ },
+ "labels": [
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50376253,
+   "url": "https://news.ycombinator.com/item?id=50376253",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50488627,
+   "url": "https://news.ycombinator.com/item?id=50488627",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50349800,
+   "url": "https://news.ycombinator.com/item?id=50349800",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50420399,
+   "url": "https://news.ycombinator.com/item?id=50420399",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50353340,
+   "url": "https://news.ycombinator.com/item?id=50353340",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "match",
+   "post_id": 50749969,
+   "url": "https://news.ycombinator.com/item?id=50749969",
+   "label": "y"
+  },
+  {
+   "skill": "Go",
+   "kind": "miss",
+   "post_id": 49926811,
+   "url": "https://news.ycombinator.com/item?id=49926811",
+   "label": "n"
+  },
+  {
+   "skill": "Go",
+   "kind": "miss",
+   "post_id": 50341745,
+   "url": "https://news.ycombinator.com/item?id=50341745",
+   "label": "n"
+  },
+  {
+   "skill": "Go",
+   "kind": "miss",
+   "post_id": 50339364,
+   "url": "https://news.ycombinator.com/item?id=50339364",
+   "label": "n"
+  },
+  {
+   "skill": "Go",
+   "kind": "miss",
+   "post_id": 50349037,
+   "url": "https://news.ycombinator.com/item?id=50349037",
+   "label": "n"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 49956481,
+   "url": "https://news.ycombinator.com/item?id=49956481",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 50344968,
+   "url": "https://news.ycombinator.com/item?id=50344968",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 49996914,
+   "url": "https://news.ycombinator.com/item?id=49996914",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 49922929,
+   "url": "https://news.ycombinator.com/item?id=49922929",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 50340480,
+   "url": "https://news.ycombinator.com/item?id=50340480",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "match",
+   "post_id": 50342041,
+   "url": "https://news.ycombinator.com/item?id=50342041",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "miss",
+   "post_id": 49926951,
+   "url": "https://news.ycombinator.com/item?id=49926951",
+   "label": "y"
+  },
+  {
+   "skill": "Rust",
+   "kind": "miss",
+   "post_id": 50349251,
+   "url": "https://news.ycombinator.com/item?id=50349251",
+   "label": "n"
+  },
+  {
+   "skill": "Rust",
+   "kind": "miss",
+   "post_id": 50799046,
+   "url": "https://news.ycombinator.com/item?id=50799046",
+   "label": "n"
+  },
+  {
+   "skill": "Rust",
+   "kind": "miss",
+   "post_id": 50756603,
+   "url": "https://news.ycombinator.com/item?id=50756603",
+   "label": "n"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 49922803,
+   "url": "https://news.ycombinator.com/item?id=49922803",
+   "label": "y"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 49923640,
+   "url": "https://news.ycombinator.com/item?id=49923640",
+   "label": "y"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 50841946,
+   "url": "https://news.ycombinator.com/item?id=50841946",
+   "label": "y"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 49980867,
+   "url": "https://news.ycombinator.com/item?id=49980867",
+   "label": "y"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 50345264,
+   "url": "https://news.ycombinator.com/item?id=50345264",
+   "label": "y"
+  },
+  {
+   "skill": "Swift",
+   "kind": "match",
+   "post_id": 50104234,
+   "url": "https://news.ycombinator.com/item?id=50104234",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 49929200,
+   "url": "https://news.ycombinator.com/item?id=49929200",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 49922929,
+   "url": "https://news.ycombinator.com/item?id=49922929",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 50922007,
+   "url": "https://news.ycombinator.com/item?id=50922007",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 49945147,
+   "url": "https://news.ycombinator.com/item?id=49945147",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 49940381,
+   "url": "https://news.ycombinator.com/item?id=49940381",
+   "label": "y"
+  },
+  {
+   "skill": "Ruby",
+   "kind": "match",
+   "post_id": 50349800,
+   "url": "https://news.ycombinator.com/item?id=50349800",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 50347792,
+   "url": "https://news.ycombinator.com/item?id=50347792",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 50801938,
+   "url": "https://news.ycombinator.com/item?id=50801938",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 49929522,
+   "url": "https://news.ycombinator.com/item?id=49929522",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 49982648,
+   "url": "https://news.ycombinator.com/item?id=49982648",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 50344968,
+   "url": "https://news.ycombinator.com/item?id=50344968",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "match",
+   "post_id": 50344339,
+   "url": "https://news.ycombinator.com/item?id=50344339",
+   "label": "y"
+  },
+  {
+   "skill": "Java",
+   "kind": "miss",
+   "post_id": 49922621,
+   "url": "https://news.ycombinator.com/item?id=49922621",
+   "label": "n"
+  },
+  {
+   "skill": "Java",
+   "kind": "miss",
+   "post_id": 49922929,
+   "url": "https://news.ycombinator.com/item?id=49922929",
+   "label": "n"
+  },
+  {
+   "skill": "Java",
+   "kind": "miss",
+   "post_id": 50904448,
+   "url": "https://news.ycombinator.com/item?id=50904448",
+   "label": "n"
+  },
+  {
+   "skill": "Java",
+   "kind": "miss",
+   "post_id": 49925469,
+   "url": "https://news.ycombinator.com/item?id=49925469",
+   "label": "n"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 49943713,
+   "url": "https://news.ycombinator.com/item?id=49943713",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 49962002,
+   "url": "https://news.ycombinator.com/item?id=49962002",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 50063001,
+   "url": "https://news.ycombinator.com/item?id=50063001",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 50729251,
+   "url": "https://news.ycombinator.com/item?id=50729251",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 49928334,
+   "url": "https://news.ycombinator.com/item?id=49928334",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "match",
+   "post_id": 50737649,
+   "url": "https://news.ycombinator.com/item?id=50737649",
+   "label": "y"
+  },
+  {
+   "skill": "RAG",
+   "kind": "miss",
+   "post_id": 49935210,
+   "url": "https://news.ycombinator.com/item?id=49935210",
+   "label": "n"
+  },
+  {
+   "skill": "RAG",
+   "kind": "miss",
+   "post_id": 50716612,
+   "url": "https://news.ycombinator.com/item?id=50716612",
+   "label": "n"
+  },
+  {
+   "skill": "RAG",
+   "kind": "miss",
+   "post_id": 49936182,
+   "url": "https://news.ycombinator.com/item?id=49936182",
+   "label": "n"
+  },
+  {
+   "skill": "RAG",
+   "kind": "miss",
+   "post_id": 49929235,
+   "url": "https://news.ycombinator.com/item?id=49929235",
+   "label": "n"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 50357486,
+   "url": "https://news.ycombinator.com/item?id=50357486",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 49951635,
+   "url": "https://news.ycombinator.com/item?id=49951635",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 50889573,
+   "url": "https://news.ycombinator.com/item?id=50889573",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 50339881,
+   "url": "https://news.ycombinator.com/item?id=50339881",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 50340134,
+   "url": "https://news.ycombinator.com/item?id=50340134",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "match",
+   "post_id": 50717006,
+   "url": "https://news.ycombinator.com/item?id=50717006",
+   "label": "y"
+  },
+  {
+   "skill": "MCP",
+   "kind": "miss",
+   "post_id": 50893107,
+   "url": "https://news.ycombinator.com/item?id=50893107",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 50354142,
+   "url": "https://news.ycombinator.com/item?id=50354142",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 50342697,
+   "url": "https://news.ycombinator.com/item?id=50342697",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 50723126,
+   "url": "https://news.ycombinator.com/item?id=50723126",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 49923964,
+   "url": "https://news.ycombinator.com/item?id=49923964",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 50732638,
+   "url": "https://news.ycombinator.com/item?id=50732638",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "match",
+   "post_id": 50351266,
+   "url": "https://news.ycombinator.com/item?id=50351266",
+   "label": "y"
+  },
+  {
+   "skill": "Rails",
+   "kind": "miss",
+   "post_id": 50802916,
+   "url": "https://news.ycombinator.com/item?id=50802916",
+   "label": "n"
+  },
+  {
+   "skill": "Rails",
+   "kind": "miss",
+   "post_id": 49963332,
+   "url": "https://news.ycombinator.com/item?id=49963332",
+   "label": "n"
+  },
+  {
+   "skill": "Rails",
+   "kind": "miss",
+   "post_id": 50838670,
+   "url": "https://news.ycombinator.com/item?id=50838670",
+   "label": "n"
+  },
+  {
+   "skill": "Rails",
+   "kind": "miss",
+   "post_id": 49967489,
+   "url": "https://news.ycombinator.com/item?id=49967489",
+   "label": "n"
+  }
+ ]
+}
